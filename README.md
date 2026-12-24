@@ -1,3 +1,5 @@
+<p align="center"><b>🇧🇷 Português</b> · <a href="README.en.md">🇺🇸 English</a> · <a href="README.es.md">🇪🇸 Español</a></p>
+
 # Portfólio — Kairo Henrique
 
 Portfólio web multilíngue (**Português, English e Español**) com currículo imprimível integrado, vitrine de projetos, experiência, formação e certificações.
