@@ -747,6 +747,30 @@
 
 
 document.addEventListener('DOMContentLoaded', () => {
+  const resumeByLang = {
+    pt: {
+      href: 'assets/curriculo/Kairo_Henrique_Curriculo_ATS_PT.pdf',
+      filename: 'Kairo_Henrique_Curriculo_ATS_PT.pdf',
+    },
+    en: {
+      href: 'assets/curriculo/Kairo_Henrique_Resume_ATS_EN.pdf',
+      filename: 'Kairo_Henrique_Resume_ATS_EN.pdf',
+    },
+    es: {
+      href: 'assets/curriculo/Kairo_Henrique_CV_ATS_ES.pdf',
+      filename: 'Kairo_Henrique_CV_ATS_ES.pdf',
+    },
+  };
+
+  const printBtn = document.getElementById('btn-print-resume');
+
+  function syncResumeDownloadLink(lang) {
+    if (!printBtn) return;
+    const cfg = resumeByLang[lang] || resumeByLang.pt;
+    printBtn.setAttribute('href', cfg.href);
+    printBtn.setAttribute('download', cfg.filename);
+  }
+
   const langBtns = document.querySelectorAll('.lang-btn');
   langBtns.forEach(btn => {
     btn.addEventListener('click', () => {
@@ -754,26 +778,14 @@ document.addEventListener('DOMContentLoaded', () => {
       btn.classList.add('active');
       const lang = btn.getAttribute('data-lang');
       document.body.className = 'lang-' + lang;
+      syncResumeDownloadLink(lang);
     });
   });
 
-  const printBtn = document.getElementById('btn-print-resume');
-  if (printBtn) {
-    printBtn.addEventListener('click', (e) => {
-      e.preventDefault();
-
-      let langSuffix = 'br';
-      if (document.body.classList.contains('lang-en')) langSuffix = 'us';
-      else if (document.body.classList.contains('lang-es')) langSuffix = 'es';
-
-      const origTitle = document.title;
-      document.title = 'Kairo Martins-Curriculo (' + langSuffix + ')';
-
-      window.print();
-
-      setTimeout(() => {
-        document.title = origTitle;
-      }, 1000);
-    });
-  }
+  const initialLang = document.body.classList.contains('lang-en')
+    ? 'en'
+    : document.body.classList.contains('lang-es')
+      ? 'es'
+      : 'pt';
+  syncResumeDownloadLink(initialLang);
 });
